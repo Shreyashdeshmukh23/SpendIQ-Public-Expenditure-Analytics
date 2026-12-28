@@ -1,0 +1,18 @@
+digraph spend {
+graph [bgcolor="#F6F9FD",pad=.32,nodesep=.33,ranksep=.42,rankdir=TB]
+node [style="rounded,filled",shape=box,fillcolor="#FFFFFF",color="#BDD2EA",fontname="DejaVu Sans",fontsize=12,fontcolor="#123354",margin="0.24,0.15"]
+edge [color="#587C9E",arrowsize=.65,fontname="DejaVu Sans",fontsize=10,fontcolor="#425E78"]
+csv [label="24 HMRC monthly files\nOptional original CSVs"]
+snap [label="Included PBIX snapshot\nBusiness fields + duplicate markers"]
+prep [label="01–02   Prepare data\nValidate dates, amounts and coverage",fillcolor="#DBEAFE"]
+stats [label="03–05   Analyse spend\nConcentration, trends and variance"]
+risk [label="06   Score records\nFour methods and a review queue",fillcolor="#D5F5EF"]
+exports [label="Local outputs\n22 reports + fitted model"]
+db [label="07   Optional MySQL load\nspendiq.expenditure"]
+bi [label="Power BI Desktop\nFour pages and 44 DAX measures",fillcolor="#103454",fontcolor="white"]
+csv -> prep
+snap -> prep [label="Fallback"]
+prep -> stats -> risk
+risk -> exports
+risk -> db -> bi [label="Optional refresh"]
+}
